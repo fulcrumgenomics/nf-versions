@@ -74,7 +74,6 @@ process ALIGN {
 | `somalierVersion()` | [somalier](https://github.com/brentp/somalier)        |
 | `splitcodeVersion()`| [splitcode](https://github.com/salzmanlab/splitcode)  |
 | `unmuxVersion()`    | [unmux](https://github.com/clintval/unmux)            |
-| `vardictJavaVersion()` | [VarDictJava](https://github.com/AstraZeneca-NGS/VarDictJava) |
 | `vartovcfVersion()` | [vartovcf](https://github.com/clintval/vartovcf)      |
 | `vcfannoVersion()`  | [vcfanno](https://github.com/brentp/vcfanno)          |
 

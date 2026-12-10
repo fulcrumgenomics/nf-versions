@@ -103,9 +103,6 @@ splitcode = { version = "==0.31.6", channel = "bioconda" }
 [feature.unmux.dependencies]
 unmux = { version = "==0.4.0", channel = "bioconda" }
 
-[feature.vardict-java.dependencies]
-vardict-java = { version = "==1.8.4", channel = "bioconda" }
-
 [feature.vartovcf.dependencies]
 vartovcf = { version = "==3.0.1", channel = "bioconda" }
 
@@ -142,6 +139,5 @@ snpsift = { features = ["snpsift"] }
 somalier = { features = ["somalier"] }
 splitcode = { features = ["splitcode"] }
 unmux = { features = ["unmux"] }
-vardict-java = { features = ["vardict-java"] }
 vartovcf = { features = ["vartovcf"] }
 vcfanno = { features = ["vcfanno"] }

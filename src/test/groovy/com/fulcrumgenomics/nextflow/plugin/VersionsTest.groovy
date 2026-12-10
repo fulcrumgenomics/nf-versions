@@ -324,11 +324,6 @@ class VersionsTest extends Dsl2Spec {
             new VersionsExtension().seqtkVersion().contains('seqtk 2>&1')
     }
 
-    def 'vardictJavaVersion() should read the VarDict jar name'() {
-        expect:
-            new VersionsExtension().vardictJavaVersion().contains('/../lib/VarDict-*.jar')
-    }
-
     def 'vartovcfVersion() should contain the vartovcf version command'() {
         expect:
             new VersionsExtension().vartovcfVersion().contains('vartovcf --version')
@@ -518,19 +513,6 @@ class VersionsTest extends Dsl2Spec {
             def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
         then:
             (result.val as String).contains('seqtk: "')
-            result.val == Channel.STOP
-    }
-
-    def 'vardictJavaVersion() should return a bash command string for vardict-java'() {
-        when:
-            String SCRIPT = '''
-                include { vardictJavaVersion } from 'plugin/nf-versions'
-                channel.of(vardictJavaVersion())
-            '''
-        and:
-            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
-        then:
-            (result.val as String).contains('vardict-java: "')
             result.val == Channel.STOP
     }
 

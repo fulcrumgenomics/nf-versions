@@ -202,12 +202,6 @@ class VersionsPixiTest extends Specification {
             runInPixiEnv('seqtk', new VersionsExtension().seqtkVersion()) == 'seqtk: "1.5-r133"'
     }
 
-    @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('vardict-java') })
-    def 'vardictJavaVersion() should output vardict-java: "1.8.4" in the vardict-java pixi environment'() {
-        expect:
-            runInPixiEnv('vardict-java', new VersionsExtension().vardictJavaVersion()) == 'vardict-java: "1.8.4"'
-    }
-
     @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('vartovcf') })
     def 'vartovcfVersion() should output vartovcf: "3.0.1" in the vartovcf pixi environment'() {
         expect:

@@ -130,13 +130,6 @@ class VersionsExtension extends PluginExtensionPoint {
         echo 'unmux: "'\$( unmux --version | sed -e 's/unmux //g' )'"'
     """.stripIndent()
 
-    private static final String VardictJava = """
-        echo 'vardict-java: "'\$(
-            ls "\$( dirname "\$( readlink -f "\$( command -v vardict-java )" )" )"/../lib/VarDict-*.jar \
-            | sed -e 's/^.*VarDict-//' -e 's/\\.jar\$//'
-        )'"'
-    """.stripIndent()
-
     private static final String Vartovcf = """
         echo 'vartovcf: "'\$( vartovcf --version | sed -e 's/vartovcf //g' )'"'
     """.stripIndent()
@@ -212,7 +205,7 @@ class VersionsExtension extends PluginExtensionPoint {
     @Function
     String fgumiVersion() { return Fgumi }
 
-    /** Bash command to return the version of GATK. */
+    /** Bash command to return the version of GATK (4.1 or later). */
     @Function
     String gatkVersion() { return Gatk }
 
@@ -263,10 +256,6 @@ class VersionsExtension extends PluginExtensionPoint {
     /** Bash command to return the version of unmux. */
     @Function
     String unmuxVersion() { return Unmux }
-
-    /** Bash command to return the version of VarDictJava, read from its jar name since it has no version flag. */
-    @Function
-    String vardictJavaVersion() { return VardictJava }
 
     /** Bash command to return the version of vartovcf. */
     @Function
