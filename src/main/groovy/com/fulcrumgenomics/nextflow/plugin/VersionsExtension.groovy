@@ -87,7 +87,7 @@ class VersionsExtension extends PluginExtensionPoint {
     """.stripIndent()
 
     private static final String Glimpse2 = """
-        echo 'glimpse2: "'\$( GLIMPSE2_phase --help 2>&1 | sed -n 's/.*GLIMPSE2_phase v//p' | head -n1 | cut -d ' ' -f 1 )'"'
+        echo 'glimpse2: "'\$( GLIMPSE2_phase --help 2>&1 | sed -n 's/.*commit = //p' | head -n1 | cut -d ' ' -f 1 )'"'
     """.stripIndent()
 
     private static final String Mosdepth = """
@@ -221,7 +221,7 @@ class VersionsExtension extends PluginExtensionPoint {
     @Function
     String gatkVersion() { return Gatk }
 
-    /** Bash command to return the version of GLIMPSE2, read from GLIMPSE2_phase. */
+    /** Bash command to return the version of GLIMPSE2, read from the GLIMPSE2_phase help banner. */
     @Function
     String glimpse2Version() { return Glimpse2 }
 
