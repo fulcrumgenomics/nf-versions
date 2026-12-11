@@ -314,6 +314,16 @@ class VersionsTest extends Dsl2Spec {
             new VersionsExtension().unmuxVersion().contains('unmux --version')
     }
 
+    def 'cellsnpLiteVersion() should contain the cellsnp-lite version command'() {
+        expect:
+            new VersionsExtension().cellsnpLiteVersion().contains('cellsnp-lite --version')
+    }
+
+    def 'glimpse2Version() should contain the GLIMPSE2 version command'() {
+        expect:
+            new VersionsExtension().glimpse2Version().contains('GLIMPSE2_phase --help')
+    }
+
     def 'gatkVersion() should contain the gatk version command'() {
         expect:
             new VersionsExtension().gatkVersion().contains('gatk --version')
@@ -487,6 +497,32 @@ class VersionsTest extends Dsl2Spec {
             def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
         then:
             (result.val as String).contains('unmux: "')
+            result.val == Channel.STOP
+    }
+
+    def 'cellsnpLiteVersion() should return a bash command string for cellsnp-lite'() {
+        when:
+            String SCRIPT = '''
+                include { cellsnpLiteVersion } from 'plugin/nf-versions'
+                channel.of(cellsnpLiteVersion())
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            (result.val as String).contains('cellsnp-lite: "')
+            result.val == Channel.STOP
+    }
+
+    def 'glimpse2Version() should return a bash command string for GLIMPSE2'() {
+        when:
+            String SCRIPT = '''
+                include { glimpse2Version } from 'plugin/nf-versions'
+                channel.of(glimpse2Version())
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            (result.val as String).contains('glimpse2: "')
             result.val == Channel.STOP
     }
 

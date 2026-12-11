@@ -51,6 +51,7 @@ process ALIGN {
 | `bwaVersion()`      | [bwa](https://github.com/lh3/bwa)                     |
 | `bwaMem2Version()`  | [bwa-mem2](https://github.com/bwa-mem2/bwa-mem2)      |
 | `bwaMem3Version()`  | [bwa-mem3](https://github.com/fg-labs/bwa-mem3)       |
+| `cellsnpLiteVersion()` | [cellsnp-lite](https://github.com/single-cell-genetics/cellsnp-lite) |
 | `chaffVersion()`    | [chaff](https://github.com/clintval/chaff)            |
 | `chelaeVersion()`   | [chelae](https://github.com/fulcrumgenomics/chelae)   |
 | `dupblasterVersion()` | [dupblaster](https://github.com/fulcrumgenomics/dupblaster) |
@@ -62,6 +63,7 @@ process ALIGN {
 | `fgbioVersion()`    | [fgbio](https://github.com/fulcrumgenomics/fgbio)     |
 | `fgumiVersion()`    | [fgumi](https://github.com/fulcrumgenomics/fgumi)     |
 | `gatkVersion()`     | [GATK](https://gatk.broadinstitute.org/)              |
+| `glimpse2Version()` | [GLIMPSE2](https://github.com/odelaneau/GLIMPSE)      |
 | `mosdepthVersion()` | [mosdepth](https://github.com/brentp/mosdepth)        |
 | `picardVersion()`   | [picard](https://broadinstitute.github.io/picard/)    |
 | `revtagVersion()`   | [revtag](https://github.com/clintval/revtag)          |
