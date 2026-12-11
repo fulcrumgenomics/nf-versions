@@ -61,12 +61,14 @@ process ALIGN {
 | `fastqcRsVersion()` | [fastqc-rs](https://github.com/fxwiegand/fastqc-rs)   |
 | `fgbioVersion()`    | [fgbio](https://github.com/fulcrumgenomics/fgbio)     |
 | `fgumiVersion()`    | [fgumi](https://github.com/fulcrumgenomics/fgumi)     |
+| `gatkVersion()`     | [GATK](https://gatk.broadinstitute.org/)              |
 | `mosdepthVersion()` | [mosdepth](https://github.com/brentp/mosdepth)        |
 | `picardVersion()`   | [picard](https://broadinstitute.github.io/picard/)    |
 | `revtagVersion()`   | [revtag](https://github.com/clintval/revtag)          |
 | `rikerVersion()`    | [riker](https://github.com/fulcrumgenomics/riker)     |
 | `sambambaVersion()` | [sambamba](https://github.com/biod/sambamba)          |
 | `samtoolsVersion()` | [samtools](https://www.htslib.org/)                   |
+| `seqtkVersion()`    | [seqtk](https://github.com/lh3/seqtk)                 |
 | `snpeffVersion()`   | [snpEff](https://pcingola.github.io/SnpEff/)          |
 | `snpsiftVersion()`  | [SnpSift](https://pcingola.github.io/SnpEff/)         |
 | `somalierVersion()` | [somalier](https://github.com/brentp/somalier)        |

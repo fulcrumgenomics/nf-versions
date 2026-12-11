@@ -78,6 +78,10 @@ class VersionsExtension extends PluginExtensionPoint {
         echo 'fgumi: "'\$( fgumi --version | sed -e 's/fgumi //g' )'"'
     """.stripIndent()
 
+    private static final String Gatk = """
+        echo 'gatk: "'\$( gatk --version 2>&1 | sed -n 's/^The Genome Analysis Toolkit (GATK) v//p' )'"'
+    """.stripIndent()
+
     private static final String Mosdepth = """
         echo 'mosdepth: "'\$( mosdepth --version | sed -e 's/mosdepth //g' )'"'
     """.stripIndent()
@@ -100,6 +104,10 @@ class VersionsExtension extends PluginExtensionPoint {
 
     private static final String Samtools = """
         echo 'samtools: "'\$( samtools --version | head -n1 | sed -e 's/samtools //g' )'"'
+    """.stripIndent()
+
+    private static final String Seqtk = """
+        echo 'seqtk: "'\$( seqtk 2>&1 | sed -n 's/^Version: //p' )'"'
     """.stripIndent()
 
     private static final String Snpeff = """
@@ -197,6 +205,10 @@ class VersionsExtension extends PluginExtensionPoint {
     @Function
     String fgumiVersion() { return Fgumi }
 
+    /** Bash command to return the version of GATK (4.1 or later). */
+    @Function
+    String gatkVersion() { return Gatk }
+
     /** Bash command to return the version of mosdepth. */
     @Function
     String mosdepthVersion() { return Mosdepth }
@@ -220,6 +232,10 @@ class VersionsExtension extends PluginExtensionPoint {
     /** Bash command to return the version of samtools. */
     @Function
     String samtoolsVersion() { return Samtools }
+
+    /** Bash command to return the version of seqtk. */
+    @Function
+    String seqtkVersion() { return Seqtk }
 
     /** Bash command to return the version of snpEff. */
     @Function

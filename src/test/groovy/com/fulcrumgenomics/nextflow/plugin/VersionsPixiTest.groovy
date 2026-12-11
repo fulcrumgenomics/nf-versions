@@ -190,6 +190,18 @@ class VersionsPixiTest extends Specification {
             runInPixiEnv('unmux', new VersionsExtension().unmuxVersion()) == 'unmux: "0.4.0"'
     }
 
+    @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('gatk') })
+    def 'gatkVersion() should output gatk: "4.6.2.0" in the gatk pixi environment'() {
+        expect:
+            runInPixiEnv('gatk', new VersionsExtension().gatkVersion()) == 'gatk: "4.6.2.0"'
+    }
+
+    @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('seqtk') })
+    def 'seqtkVersion() should output seqtk: "1.5-r133" in the seqtk pixi environment'() {
+        expect:
+            runInPixiEnv('seqtk', new VersionsExtension().seqtkVersion()) == 'seqtk: "1.5-r133"'
+    }
+
     @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('vartovcf') })
     def 'vartovcfVersion() should output vartovcf: "3.0.1" in the vartovcf pixi environment'() {
         expect:

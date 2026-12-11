@@ -314,6 +314,16 @@ class VersionsTest extends Dsl2Spec {
             new VersionsExtension().unmuxVersion().contains('unmux --version')
     }
 
+    def 'gatkVersion() should contain the gatk version command'() {
+        expect:
+            new VersionsExtension().gatkVersion().contains('gatk --version')
+    }
+
+    def 'seqtkVersion() should contain the seqtk version command'() {
+        expect:
+            new VersionsExtension().seqtkVersion().contains('seqtk 2>&1')
+    }
+
     def 'vartovcfVersion() should contain the vartovcf version command'() {
         expect:
             new VersionsExtension().vartovcfVersion().contains('vartovcf --version')
@@ -477,6 +487,32 @@ class VersionsTest extends Dsl2Spec {
             def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
         then:
             (result.val as String).contains('unmux: "')
+            result.val == Channel.STOP
+    }
+
+    def 'gatkVersion() should return a bash command string for gatk'() {
+        when:
+            String SCRIPT = '''
+                include { gatkVersion } from 'plugin/nf-versions'
+                channel.of(gatkVersion())
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            (result.val as String).contains('gatk: "')
+            result.val == Channel.STOP
+    }
+
+    def 'seqtkVersion() should return a bash command string for seqtk'() {
+        when:
+            String SCRIPT = '''
+                include { seqtkVersion } from 'plugin/nf-versions'
+                channel.of(seqtkVersion())
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            (result.val as String).contains('seqtk: "')
             result.val == Channel.STOP
     }
 

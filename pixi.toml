@@ -58,6 +58,9 @@ fgbio = { version = "==3.1.2", channel = "bioconda" }
 [feature.fgumi.dependencies]
 fgumi = { version = "==0.7.0", channel = "bioconda" }
 
+[feature.gatk.dependencies]
+gatk4 = { version = "==4.6.2.0", channel = "bioconda" }
+
 [feature.ichorcna.dependencies]
 r-ichorcna = { version = "==0.5.1", channel = "bioconda" }
 
@@ -81,6 +84,9 @@ sambamba = { version = "==1.0.1", channel = "bioconda" }
 
 [feature.samtools.dependencies]
 samtools = { version = "==1.23", channel = "bioconda" }
+
+[feature.seqtk.dependencies]
+seqtk = { version = "==1.5", channel = "bioconda" }
 
 [feature.snpeff.dependencies]
 snpeff = { version = "==5.4.0c", channel = "bioconda" }
@@ -119,6 +125,7 @@ fastqc = { features = ["fastqc"] }
 fastqc-rs = { features = ["fastqc-rs"] }
 fgbio = { features = ["fgbio"] }
 fgumi = { features = ["fgumi"] }
+gatk = { features = ["gatk"] }
 ichorcna = { features = ["ichorcna"] }
 mosdepth = { features = ["mosdepth"] }
 picard = { features = ["picard"] }
@@ -126,6 +133,7 @@ revtag = { features = ["revtag"] }
 riker = { features = ["riker"] }
 sambamba = { features = ["sambamba"] }
 samtools = { features = ["samtools"] }
+seqtk = { features = ["seqtk"] }
 snpeff = { features = ["snpeff"] }
 snpsift = { features = ["snpsift"] }
 somalier = { features = ["somalier"] }
