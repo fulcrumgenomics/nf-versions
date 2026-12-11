@@ -34,6 +34,10 @@ class VersionsExtension extends PluginExtensionPoint {
         echo 'bwa-mem3: "'\$( bwa-mem3 version | head -n1 )'"'
     """.stripIndent()
 
+    private static final String CellsnpLite = """
+        echo 'cellsnp-lite: "'\$( cellsnp-lite --version 2>&1 | head -n1 | cut -d ' ' -f 2 )'"'
+    """.stripIndent()
+
     private static final String Chaff = """
         echo 'chaff: "'\$( chaff --version | sed -e 's/chaff //g' )'"'
     """.stripIndent()
@@ -80,6 +84,10 @@ class VersionsExtension extends PluginExtensionPoint {
 
     private static final String Gatk = """
         echo 'gatk: "'\$( gatk --version 2>&1 | sed -n 's/^The Genome Analysis Toolkit (GATK) v//p' )'"'
+    """.stripIndent()
+
+    private static final String Glimpse2 = """
+        echo 'glimpse2: "'\$( GLIMPSE2_phase --help 2>&1 | sed -n 's/.*commit = //p' | head -n1 | cut -d ' ' -f 1 )'"'
     """.stripIndent()
 
     private static final String Mosdepth = """
@@ -165,6 +173,10 @@ class VersionsExtension extends PluginExtensionPoint {
     @Function
     String bwaMem3Version() { return BwaMem3 }
 
+    /** Bash command to return the version of cellsnp-lite. */
+    @Function
+    String cellsnpLiteVersion() { return CellsnpLite }
+
     /** Bash command to return the version of chaff. */
     @Function
     String chaffVersion() { return Chaff }
@@ -208,6 +220,10 @@ class VersionsExtension extends PluginExtensionPoint {
     /** Bash command to return the version of GATK (4.1 or later). */
     @Function
     String gatkVersion() { return Gatk }
+
+    /** Bash command to return the version of GLIMPSE2, read from the GLIMPSE2_phase help banner. */
+    @Function
+    String glimpse2Version() { return Glimpse2 }
 
     /** Bash command to return the version of mosdepth. */
     @Function

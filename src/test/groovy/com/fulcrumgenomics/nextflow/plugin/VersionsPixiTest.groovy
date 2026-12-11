@@ -190,6 +190,18 @@ class VersionsPixiTest extends Specification {
             runInPixiEnv('unmux', new VersionsExtension().unmuxVersion()) == 'unmux: "0.4.0"'
     }
 
+    @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('cellsnp-lite') })
+    def 'cellsnpLiteVersion() should output cellsnp-lite: "1.2.3" in the cellsnp-lite pixi environment'() {
+        expect:
+            runInPixiEnv('cellsnp-lite', new VersionsExtension().cellsnpLiteVersion()) == 'cellsnp-lite: "1.2.3"'
+    }
+
+    @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('glimpse2') })
+    def 'glimpse2Version() should output glimpse2: "2.1.0" in the glimpse2 pixi environment'() {
+        expect:
+            runInPixiEnv('glimpse2', new VersionsExtension().glimpse2Version()) == 'glimpse2: "2.1.0"'
+    }
+
     @IgnoreIf({ !VersionsPixiTest.isPixiEnvAvailable('gatk') })
     def 'gatkVersion() should output gatk: "4.6.2.0" in the gatk pixi environment'() {
         expect:

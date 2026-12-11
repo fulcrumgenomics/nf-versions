@@ -28,6 +28,9 @@ bwa-mem2 = { version = "==2.2.1", channel = "bioconda" }
 [feature.bwa-mem3.dependencies]
 bwa-mem3 = { version = "==0.13.0", channel = "bioconda" }
 
+[feature.cellsnp-lite.dependencies]
+cellsnp-lite = { version = "==1.2.3", channel = "bioconda" }
+
 [feature.chelae.dependencies]
 chelae = { version = "==0.2.1", channel = "bioconda" }
 
@@ -60,6 +63,9 @@ fgumi = { version = "==0.7.0", channel = "bioconda" }
 
 [feature.gatk.dependencies]
 gatk4 = { version = "==4.6.2.0", channel = "bioconda" }
+
+[feature.glimpse2.dependencies]
+glimpse-bio = { version = "==2.1.0", channel = "bioconda" }
 
 [feature.ichorcna.dependencies]
 r-ichorcna = { version = "==0.5.1", channel = "bioconda" }
@@ -116,6 +122,7 @@ bedtools = { features = ["bedtools"] }
 bwa = { features = ["bwa"] }
 bwa-mem2 = { features = ["bwa-mem2"] }
 bwa-mem3 = { features = ["bwa-mem3"] }
+cellsnp-lite = { features = ["cellsnp-lite"] }
 chelae = { features = ["chelae"] }
 dupblaster = { features = ["dupblaster"] }
 ensembl-vep = { features = ["ensembl-vep"] }
@@ -126,6 +133,7 @@ fastqc-rs = { features = ["fastqc-rs"] }
 fgbio = { features = ["fgbio"] }
 fgumi = { features = ["fgumi"] }
 gatk = { features = ["gatk"] }
+glimpse2 = { features = ["glimpse2"] }
 ichorcna = { features = ["ichorcna"] }
 mosdepth = { features = ["mosdepth"] }
 picard = { features = ["picard"] }
